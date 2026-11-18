@@ -202,3 +202,79 @@
         justify-content: center;
     }
 }
+/* 카드 아래쪽: 하트와 공식 사이트 버튼 */
+.card-footer {
+    gap: 8px;
+    padding: 0 10px;
+    flex-shrink: 0;
+}
+
+/* 하트 찜 버튼 */
+.favorite-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    flex-shrink: 0;
+
+    border: 1px solid #cbd5e0;
+    border-radius: 8px;
+    background-color: #ffffff;
+
+    color: #718096;
+    font-family: Arial, sans-serif;
+    font-size: 28px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: color 0.15s, background-color 0.15s;
+}
+
+.favorite-btn:hover {
+    color: #e53e65;
+    background-color: #fff5f7;
+}
+
+/* 찜한 상태 */
+.favorite-btn.is-favorite {
+    color: #e53e65;
+    background-color: #fff0f4;
+    border-color: #f4a5b8;
+}
+
+.favorite-btn:focus-visible {
+    outline: 3px solid #3182ce;
+    outline-offset: 3px;
+}
+
+/* 마이페이지 찜 목록 */
+.favorites-section {
+    margin: 20px 0 28px;
+}
+
+.favorites-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.favorites-heading h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+#favorite-count {
+    padding: 3px 9px;
+    border-radius: 12px;
+    background-color: #fff0f4;
+    color: #c53058;
+    font-size: 14px;
+}
+
+#favorite-list .empty {
+    line-height: 1.7;
+}

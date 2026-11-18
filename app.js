@@ -29,6 +29,12 @@ function resetFilter() {
 
 // 메뉴 버튼을 눌렀을 때 해당 화면만 보여줌
 function showPage(pageId) {
+  // 마이페이지는 로그인해야 볼 수 있음 → 안 했으면 로그인 화면으로
+  if (pageId === "page-mypage" && getLoginUser() == null) {
+    alert("로그인이 필요해요.");
+    pageId = "page-login";
+  }
+
   document.querySelectorAll(".page-view").forEach((page) => {
     page.hidden = page.id !== pageId;
   });
@@ -36,6 +42,11 @@ function showPage(pageId) {
   document.querySelectorAll(".nav-btn").forEach((button) => {
     button.classList.toggle("active", button.dataset.page === pageId);
   });
+
+  // 마이페이지가 열릴 때마다 캘린더를 새로 그림
+  if (pageId === "page-mypage") {
+    openMypage();
+  }
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 }

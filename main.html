@@ -10,11 +10,18 @@
     <style>
     	@import url(card.css);
     </style>
+    <style>
+    	@import url(auth.css);
+    </style>
 </head>
 <body>
 
 	<header class="service-header">
         <h1>🎓 대학생 장학금 큐레이션 서비스</h1>
+        <div class="top-auth">
+            <button type="button" class="top-btn" id="login-menu" onclick="showPage('page-login')">로그인</button>
+            <button type="button" class="top-btn top-btn-fill" id="signup-menu" onclick="showPage('page-signup')">회원가입</button>
+        </div>
     </header>
 
     <div class="container">
@@ -29,6 +36,7 @@
                 <button type="button" class="nav-btn" data-page="page-intro">서비스 소개</button>
                 <button type="button" class="nav-btn" data-page="page-income">나의 소득분위 알아보기</button>
                 <button type="button" class="nav-btn" data-page="page-faq">FAQ</button>
+                <button type="button" class="nav-btn" data-page="page-mypage">📅 마이페이지</button>
             </nav>
         </aside>
 
@@ -125,7 +133,72 @@
             <section class="page-view info-page" id="page-faq" hidden>
                 <h2>FAQ</h2>
                 <p>FAQ 페이지입니다.</p>
-                </details>
+            </section>
+
+            <section class="page-view" id="page-mypage" hidden>
+                <h2 id="mypage-title">마이페이지</h2>
+
+                <div class="calendar-box">
+                    <div class="cal-top">
+                        <button type="button" class="cal-move" onclick="moveMonth(-1)">◀</button>
+                        <h3 id="cal-title"></h3>
+                        <button type="button" class="cal-move" onclick="moveMonth(1)">▶</button>
+                        <button type="button" class="cal-move" onclick="goToday()">오늘</button>
+                    </div>
+
+                    <table class="calendar">
+                        <thead>
+                            <tr>
+                                <th class="sun">일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th class="sat">토</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cal-body"></tbody>
+                    </table>
+                </div>
+
+                <div class="day-box">
+                    <h3 id="day-title"></h3>
+                    <div id="day-list"></div>
+                    <form class="memo-form" onsubmit="addMemo(); return false;">
+                        <input type="text" id="memo-input" class="auth-input" placeholder="이 날짜에 내 일정 추가 (예: 서류 준비)" maxlength="50">
+                        <button type="submit" class="auth-btn memo-btn">추가</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="page-view auth-box" id="page-login" hidden>
+                <h2>로그인</h2>
+                <form onsubmit="login(); return false;">
+                    <label for="login-id">아이디</label>
+                    <input type="text" id="login-id" class="auth-input" autocomplete="username">
+
+                    <label for="login-pw">비밀번호</label>
+                    <input type="password" id="login-pw" class="auth-input" autocomplete="current-password">
+
+                    <p class="auth-msg" id="login-msg"></p>
+
+                    <button type="submit" class="auth-btn">로그인</button>
+                </form>
+                <p class="auth-link">아직 회원이 아니신가요? <a href="#" onclick="showPage('page-signup'); return false;">회원가입</a></p>
+            </section>
+
+            <section class="page-view auth-box" id="page-signup" hidden>
+                <h2>회원가입</h2>
+                <form onsubmit="signup(); return false;">
+                    <label for="signup-id">아이디 (4글자 이상)</label>
+                    <input type="text" id="signup-id" class="auth-input" autocomplete="username">
+
+                    <label for="signup-pw">비밀번호 (4글자 이상)</label>
+                    <input type="password" id="signup-pw" class="auth-input" autocomplete="new-password">
+
+                    <label for="signup-pw2">비밀번호 확인</label>
+                    <input type="password" id="signup-pw2" class="auth-input" autocomplete="new-password">
+
+                    <p class="auth-msg" id="signup-msg"></p>
+
+                    <button type="submit" class="auth-btn">가입하기</button>
+                </form>
+                <p class="auth-link">이미 회원이신가요? <a href="#" onclick="showPage('page-login'); return false;">로그인</a></p>
             </section>
 
         </main>
@@ -134,6 +207,422 @@
     <script src="data.js"></script>
     <script src="filter.js"></script>
     <script src="card.js"></script>
-    <script src="app.js"></script>
+    <script>
+// 서버가 없어서 회원 정보는 이 브라우저의 localStorage에 저장해요.
+//   "users"     : 가입한 회원 목록  [{ id: "...", pw: "..." }, ...]
+//   "loginUser" : 지금 로그인한 아이디 (없으면 로그아웃 상태)
+
+// 회원 목록 읽기
+function getUsers() {
+  let text = localStorage.getItem("users");
+  if (text == null) {
+    return [];
+  }
+  return JSON.parse(text);
+}
+
+// 회원 목록 저장
+function saveUsers(users) {
+  localStorage.setItem("users", JSON.stringify(users));
+}
+
+// 지금 로그인한 아이디 (로그아웃 상태면 null)
+function getLoginUser() {
+  return localStorage.getItem("loginUser");
+}
+
+// "가입하기" 버튼
+function signup() {
+  let msg = document.getElementById("signup-msg");
+  let id = document.getElementById("signup-id").value.trim();
+  let pw = document.getElementById("signup-pw").value;
+  let pw2 = document.getElementById("signup-pw2").value;
+
+  if (id.length < 4) {
+    msg.textContent = "아이디는 4글자 이상이어야 해요.";
+    return;
+  }
+  if (pw.length < 4) {
+    msg.textContent = "비밀번호는 4글자 이상이어야 해요.";
+    return;
+  }
+  if (pw != pw2) {
+    msg.textContent = "비밀번호가 서로 달라요.";
+    return;
+  }
+
+  // 같은 아이디가 이미 있는지 확인
+  let users = getUsers();
+  for (let i = 0; i < users.length; i++) {
+    if (users[i].id == id) {
+      msg.textContent = "이미 있는 아이디예요.";
+      return;
+    }
+  }
+
+  users.push({ id: id, pw: pw });
+  saveUsers(users);
+
+  // 입력칸 비우고 로그인 화면으로
+  msg.textContent = "";
+  document.getElementById("signup-id").value = "";
+  document.getElementById("signup-pw").value = "";
+  document.getElementById("signup-pw2").value = "";
+
+  alert("가입이 완료됐어요! 로그인해 주세요.");
+  showPage("page-login");
+}
+
+// "로그인" 버튼
+function login() {
+  let msg = document.getElementById("login-msg");
+  let id = document.getElementById("login-id").value.trim();
+  let pw = document.getElementById("login-pw").value;
+
+  let users = getUsers();
+  for (let i = 0; i < users.length; i++) {
+    if (users[i].id == id && users[i].pw == pw) {
+      localStorage.setItem("loginUser", id);
+
+      msg.textContent = "";
+      document.getElementById("login-id").value = "";
+      document.getElementById("login-pw").value = "";
+
+      setupMenu();
+      showPage("page-mypage");
+      return;
+    }
+  }
+
+  msg.textContent = "아이디 또는 비밀번호가 맞지 않아요.";
+}
+
+// 로그아웃
+function logout() {
+  localStorage.removeItem("loginUser");
+  setupMenu();
+  showPage("page-home");
+}
+
+// 로그인 상태에 맞게 우측 상단 버튼 바꾸기
+//   로그아웃 상태: [로그인] [회원가입]
+//   로그인 상태  : [로그아웃 (아이디)]
+function setupMenu() {
+  let user = getLoginUser();
+  let loginMenu = document.getElementById("login-menu");
+  let signupMenu = document.getElementById("signup-menu");
+
+  if (user == null) {
+    loginMenu.textContent = "로그인";
+    loginMenu.onclick = function () {
+      showPage("page-login");
+    };
+    signupMenu.style.display = "";
+  } else {
+    loginMenu.textContent = "로그아웃 (" + user + ")";
+    loginMenu.onclick = logout;
+    signupMenu.style.display = "none";
+  }
+}
+
+setupMenu();
+
+</script>
+    <script>
+// 마이페이지 캘린더
+//   - 장학금 마감일(data.js의 deadline)을 날짜 칸에 표시
+//   - 날짜를 누르면 그날 마감인 장학금 + 내가 적은 일정이 아래에 나옴
+//   - 내 일정은 아이디별로 localStorage에 저장  ("memos_아이디" : { "2026-11-20": ["서류 준비", ...] })
+
+let calYear;         // 지금 보고 있는 연도
+let calMonth;        // 지금 보고 있는 달 (0 = 1월)
+let calSelected;     // 선택한 날짜 "2026-11-16"
+
+// 숫자를 두 자리로 (3 → "03")
+function twoDigit(n) {
+  if (n < 10) {
+    return "0" + n;
+  }
+  return "" + n;
+}
+
+// 연, 월(0부터), 일 → "2026-11-16"
+function makeDateText(year, month, day) {
+  return year + "-" + twoDigit(month + 1) + "-" + twoDigit(day);
+}
+
+// 사용자가 입력한 글자를 HTML에 안전하게 넣기 위한 변환
+function escapeText(text) {
+  let div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// 내 일정 전체 읽기
+function getMemos() {
+  let text = localStorage.getItem("memos_" + getLoginUser());
+  if (text == null) {
+    return {};
+  }
+  return JSON.parse(text);
+}
+
+// 내 일정 전체 저장
+function saveMemos(memos) {
+  localStorage.setItem("memos_" + getLoginUser(), JSON.stringify(memos));
+}
+
+// 그 날짜가 마감인 장학금 목록
+function getDeadlines(dateText) {
+  let result = [];
+  for (let i = 0; i < scholarships.length; i++) {
+    if (scholarships[i].deadline == dateText) {
+      result.push(scholarships[i]);
+    }
+  }
+  return result;
+}
+
+// 달력 그리기
+function drawCalendar() {
+  document.getElementById("cal-title").textContent = calYear + "년 " + (calMonth + 1) + "월";
+
+  let firstDay = new Date(calYear, calMonth, 1).getDay();        // 1일의 요일 (0 = 일요일)
+  let lastDate = new Date(calYear, calMonth + 1, 0).getDate();   // 이번 달 마지막 날짜
+
+  let now = new Date();
+  let todayText = makeDateText(now.getFullYear(), now.getMonth(), now.getDate());
+  let memos = getMemos();
+
+  let html = "<tr>";
+
+  // 1일 앞의 빈 칸
+  for (let i = 0; i < firstDay; i++) {
+    html += '<td class="empty-day"></td>';
+  }
+
+  for (let day = 1; day <= lastDate; day++) {
+    let dateText = makeDateText(calYear, calMonth, day);
+    let week = (firstDay + day - 1) % 7;   // 요일
+
+    let cls = "day";
+    if (week == 0) {
+      cls += " sun";
+    }
+    if (week == 6) {
+      cls += " sat";
+    }
+    if (dateText == todayText) {
+      cls += " today";
+    }
+    if (dateText == calSelected) {
+      cls += " selected";
+    }
+
+    html += '<td class="' + cls + '" onclick="selectDate(\'' + dateText + '\')">';
+    html += '<span class="day-num">' + day + '</span>';
+
+    // 마감 장학금 개수
+    let deadCount = getDeadlines(dateText).length;
+    if (deadCount > 0) {
+      html += '<span class="badge badge-dead">마감 ' + deadCount + '</span>';
+    }
+
+    // 내 일정 개수
+    if (memos[dateText] != undefined && memos[dateText].length > 0) {
+      html += '<span class="badge badge-memo">일정 ' + memos[dateText].length + '</span>';
+    }
+
+    html += '</td>';
+
+    // 토요일이면 줄 바꿈
+    if (week == 6 && day != lastDate) {
+      html += "</tr><tr>";
+    }
+  }
+
+  html += "</tr>";
+  document.getElementById("cal-body").innerHTML = html;
+}
+
+// 선택한 날짜의 내용(아래 상자) 그리기
+function drawDay() {
+  document.getElementById("day-title").textContent = calSelected + " 일정";
+
+  let html = "";
+
+  let deads = getDeadlines(calSelected);
+  for (let i = 0; i < deads.length; i++) {
+    html += '<div class="day-item item-dead">';
+    html += '  <span class="badge badge-dead">마감</span>';
+    html += '  <span class="item-text">' + deads[i].name + ' <small>(' + deads[i].org + ')</small></span>';
+    html += '</div>';
+  }
+
+  let memos = getMemos();
+  let list = memos[calSelected];
+  if (list != undefined) {
+    for (let i = 0; i < list.length; i++) {
+      html += '<div class="day-item item-memo">';
+      html += '  <span class="badge badge-memo">일정</span>';
+      html += '  <span class="item-text">' + escapeText(list[i]) + '</span>';
+      html += '  <button type="button" class="del-btn" onclick="deleteMemo(' + i + ')">삭제</button>';
+      html += '</div>';
+    }
+  }
+
+  if (html == "") {
+    html = '<p class="empty">이 날은 일정이 없어요.</p>';
+  }
+  document.getElementById("day-list").innerHTML = html;
+}
+
+// 날짜 칸을 눌렀을 때
+function selectDate(dateText) {
+  calSelected = dateText;
+  drawCalendar();
+  drawDay();
+}
+
+// ◀ ▶ 버튼 (step: -1 또는 1)
+function moveMonth(step) {
+  calMonth += step;
+  if (calMonth < 0) {
+    calMonth = 11;
+    calYear--;
+  }
+  if (calMonth > 11) {
+    calMonth = 0;
+    calYear++;
+  }
+  drawCalendar();
+}
+
+// "오늘" 버튼
+function goToday() {
+  let now = new Date();
+  calYear = now.getFullYear();
+  calMonth = now.getMonth();
+  selectDate(makeDateText(calYear, calMonth, now.getDate()));
+}
+
+// 일정 "추가" 버튼
+function addMemo() {
+  let input = document.getElementById("memo-input");
+  let text = input.value.trim();
+  if (text == "") {
+    return;
+  }
+
+  let memos = getMemos();
+  if (memos[calSelected] == undefined) {
+    memos[calSelected] = [];
+  }
+  memos[calSelected].push(text);
+  saveMemos(memos);
+
+  input.value = "";
+  drawCalendar();
+  drawDay();
+}
+
+// 일정 "삭제" 버튼 (index: 그 날짜의 몇 번째 일정인지)
+function deleteMemo(index) {
+  let memos = getMemos();
+  memos[calSelected].splice(index, 1);
+  if (memos[calSelected].length == 0) {
+    delete memos[calSelected];
+  }
+  saveMemos(memos);
+
+  drawCalendar();
+  drawDay();
+}
+
+// 마이페이지 화면이 열릴 때 app.js의 showPage()가 불러줌
+function openMypage() {
+  document.getElementById("mypage-title").textContent = "📅 " + getLoginUser() + "님의 마이페이지";
+  goToday();
+}
+
+</script>
+    <script>
+// 현재 선택한 조건 읽기
+function getCond() {
+  let cond = {};
+  cond.gpa = document.getElementById("gpa").value;
+  cond.income = document.getElementById("income").value;
+  cond.major = document.getElementById("major").value;
+  cond.region = document.getElementById("region").value;
+  cond.children = document.getElementById("children").value;
+  cond.schoolgrade = document.getElementById("schoolgrade").value;
+  return cond;
+}
+
+// "필터 적용" 버튼
+function search() {
+  let result = filterScholarships(scholarships, getCond());   // 1. 거르기
+  showCards(result);                                          // 2. 출력
+}
+
+// "초기화" 버튼
+function resetFilter() {
+  document.getElementById("gpa").value = "";
+  document.getElementById("income").value = "";
+  document.getElementById("major").value = "";
+  document.getElementById("region").value = "";
+  document.getElementById("children").value = "";
+  document.getElementById("schoolgrade").value = "";
+  showCards(scholarships);
+}
+
+// 메뉴 버튼을 눌렀을 때 해당 화면만 보여줌
+function showPage(pageId) {
+  // 마이페이지는 로그인해야 볼 수 있음 → 안 했으면 로그인 화면으로
+  if (pageId === "page-mypage" && getLoginUser() == null) {
+    alert("로그인이 필요해요.");
+    pageId = "page-login";
+  }
+
+  document.querySelectorAll(".page-view").forEach((page) => {
+    page.hidden = page.id !== pageId;
+  });
+
+  document.querySelectorAll(".nav-btn").forEach((button) => {
+    button.classList.toggle("active", button.dataset.page === pageId);
+  });
+
+  // 마이페이지가 열릴 때마다 캘린더를 새로 그림
+  if (pageId === "page-mypage") {
+    openMypage();
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll(".nav-btn").forEach((button) => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
+});
+
+// 메뉴 접기/펼치기
+const sidebar = document.querySelector(".sidebar");
+const sidebarToggle = document.getElementById("sidebar-toggle");
+const pageContainer = document.querySelector(".container");
+
+sidebarToggle.addEventListener("click", () => {
+  const collapsed = sidebar.classList.toggle("collapsed");
+  pageContainer.classList.toggle("sidebar-collapsed", collapsed);
+  const label = collapsed ? "메뉴 열기" : "메뉴 접기";
+  sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
+  sidebarToggle.setAttribute("aria-label", label);
+  sidebarToggle.title = label;
+});
+
+// 페이지가 열리면 전체 장학금을 한 번 보여줌
+showCards(scholarships);
+showPage("page-home");
+
+</script>
+<script src="favorite.js"></script>
 </body>
 </html>

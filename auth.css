@@ -1,0 +1,214 @@
+/* 로그인 / 회원가입 / 마이페이지(캘린더) 전용 스타일 */
+
+/* ---------- 로그인 · 회원가입 상자 ---------- */
+.auth-box {
+  max-width: 380px;
+  margin: 40px auto;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+.auth-box h2 {
+  margin: 0 0 20px;
+  text-align: center;
+}
+.auth-box label {
+  display: block;
+  margin: 12px 0 4px;
+  font-size: 14px;
+  color: #555;
+}
+.auth-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+.auth-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  background: #3b6fd8;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+.auth-btn:hover {
+  background: #2f5bb5;
+}
+.auth-msg {
+  min-height: 20px;
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: #d93025;
+}
+.auth-link {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ---------- 캘린더 ---------- */
+.calendar-box,
+.day-box {
+  margin-top: 16px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+.cal-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.cal-top h3 {
+  margin: 0;
+  min-width: 130px;
+  text-align: center;
+}
+.cal-move {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+.cal-move:hover {
+  background: #f0f0f0;
+}
+.calendar {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.calendar th {
+  padding: 8px 0;
+  font-size: 14px;
+  border-bottom: 2px solid #ddd;
+}
+.calendar td {
+  height: 78px;
+  padding: 6px;
+  border: 1px solid #eee;
+  vertical-align: top;
+}
+.calendar td.day {
+  cursor: pointer;
+}
+.calendar td.day:hover {
+  background: #f5f8ff;
+}
+.calendar .sun {
+  color: #d93025;
+}
+.calendar .sat {
+  color: #3b6fd8;
+}
+.calendar td.today .day-num {
+  display: inline-block;
+  min-width: 22px;
+  border-radius: 11px;
+  background: #3b6fd8;
+  color: #fff;
+  text-align: center;
+}
+.calendar td.selected {
+  background: #e8f0ff;
+  outline: 2px solid #3b6fd8;
+  outline-offset: -2px;
+}
+.day-num {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.badge {
+  display: inline-block;
+  margin: 1px 0;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 12px;
+  color: #fff;
+  white-space: nowrap;
+}
+.badge-dead {
+  background: #d93025;
+}
+.badge-memo {
+  background: #3b6fd8;
+}
+
+/* ---------- 선택한 날짜의 일정 ---------- */
+.day-box h3 {
+  margin: 0 0 12px;
+}
+.day-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+.item-text {
+  flex: 1;
+}
+.del-btn {
+  padding: 4px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+.memo-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.memo-btn {
+  width: 80px;
+  margin-top: 0;
+}
+
+/* ---------- 우측 상단 로그인 · 회원가입 버튼 ---------- */
+.service-header {
+  position: relative;
+}
+.top-auth {
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+}
+.top-btn {
+  padding: 7px 14px;
+  border: 1px solid #3b6fd8;
+  border-radius: 8px;
+  background: #fff;
+  color: #3b6fd8;
+  font-size: 14px;
+  cursor: pointer;
+}
+.top-btn:hover {
+  background: #e8f0ff;
+}
+.top-btn-fill {
+  background: #3b6fd8;
+  color: #fff;
+}
+.top-btn-fill:hover {
+  background: #2f5bb5;
+}
+
+/* hidden 속성이 붙은 화면은 확실히 숨김 */
+.page-view[hidden] {
+  display: none;
+}

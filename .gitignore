@@ -1,6 +1,0 @@
-# API 키
-YOUTH_API_key.env
-
-# Python 캐시
-__pycache__/
-*.pyc
