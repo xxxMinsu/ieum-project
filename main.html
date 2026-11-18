@@ -37,6 +37,7 @@
                 <button type="button" class="nav-btn" data-page="page-income">나의 소득분위 알아보기</button>
                 <button type="button" class="nav-btn" data-page="page-faq">FAQ</button>
                 <button type="button" class="nav-btn" data-page="page-mypage">📅 마이페이지</button>
+                <button type="button" class="nav-btn" data-page="page-calendar">장학금 일정 확인</button>
             </nav>
         </aside>
 
@@ -138,34 +139,6 @@
             <section class="page-view" id="page-mypage" hidden>
                 <h2 id="mypage-title">마이페이지</h2>
 
-                <div class="calendar-box">
-                    <div class="cal-top">
-                        <button type="button" class="cal-move" onclick="moveMonth(-1)">◀</button>
-                        <h3 id="cal-title"></h3>
-                        <button type="button" class="cal-move" onclick="moveMonth(1)">▶</button>
-                        <button type="button" class="cal-move" onclick="goToday()">오늘</button>
-                    </div>
-
-                    <table class="calendar">
-                        <thead>
-                            <tr>
-                                <th class="sun">일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th class="sat">토</th>
-                            </tr>
-                        </thead>
-                        <tbody id="cal-body"></tbody>
-                    </table>
-                </div>
-
-                <div class="day-box">
-                    <h3 id="day-title"></h3>
-                    <div id="day-list"></div>
-                    <form class="memo-form" onsubmit="addMemo(); return false;">
-                        <input type="text" id="memo-input" class="auth-input" placeholder="이 날짜에 내 일정 추가 (예: 서류 준비)" maxlength="50">
-                        <button type="submit" class="auth-btn memo-btn">추가</button>
-                    </form>
-                </div>
-            </section>
-
             <section class="page-view auth-box" id="page-login" hidden>
                 <h2>로그인</h2>
                 <form onsubmit="login(); return false;">
@@ -201,6 +174,38 @@
                 <p class="auth-link">이미 회원이신가요? <a href="#" onclick="showPage('page-login'); return false;">로그인</a></p>
             </section>
 
+            <section class="page-view info-page" id="page-calendar" hidden>
+                <h2>장학금 일정</h2>
+                <div class="calendar-box">
+                    <div class="cal-top">
+                        <button type="button" class="cal-move" onclick="moveMonth(-1)">◀</button>
+                        <h3 id="cal-title"></h3>
+                        <button type="button" class="cal-move" onclick="moveMonth(1)">▶</button>
+                        <button type="button" class="cal-move" onclick="goToday()">오늘</button>
+                    </div>
+
+                    <table class="calendar">
+                        <thead>
+                            <tr>
+                                <th class="sun">일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th class="sat">토</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cal-body"></tbody>
+                    </table>
+                </div>
+
+                <div class="day-box">
+                    <h3 id="day-title"></h3>
+                    <div id="day-list"></div>
+                    <form class="memo-form" onsubmit="addMemo(); return false;">
+                        <input type="text" id="memo-input" class="auth-input" placeholder="이 날짜에 내 일정 추가 (예: 서류 준비)" maxlength="50">
+                        <button type="submit" class="auth-btn memo-btn">추가</button>
+                    </form>
+                </div>
+            </section>
+
+            </section>
+
         </main>
     </div>
 
@@ -210,5 +215,6 @@
     <script src="auth.js"></script>
     <script src="calendar.js"></script>
     <script src="favorite.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>

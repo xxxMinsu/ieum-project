@@ -48,6 +48,10 @@ function showPage(pageId) {
     openMypage();
   }
 
+  if (pageId === "page-calendar") {
+  goToday();
+}
+
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
