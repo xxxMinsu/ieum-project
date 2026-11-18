@@ -1,47 +1,36 @@
-// 마이페이지 캘린더
-//   - 장학금 마감일(data.js의 deadline)을 날짜 칸에 표시
-//   - 날짜를 누르면 그날 마감인 장학금 + 내가 적은 일정이 아래에 나옴
-//   - 내 일정은 아이디별로 localStorage에 저장  ("memos_아이디" : { "2026-11-20": ["서류 준비", ...] })
+let calYear;
+let calMonth;
+let calSelected;
 
-let calYear;         // 지금 보고 있는 연도
-let calMonth;        // 지금 보고 있는 달 (0 = 1월)
-let calSelected;     // 선택한 날짜 "2026-11-16"
-
-// 숫자를 두 자리로 (3 → "03")
+// 숫자를 두 자리 문자열로 변환
 function twoDigit(n) {
-  if (n < 10) {
-    return "0" + n;
-  }
-  return "" + n;
+  return n < 10 ? "0" + n : "" + n;
 }
 
-// 연, 월(0부터), 일 → "2026-11-16"
+// "YYYY-MM-DD" 형식 날짜 생성
 function makeDateText(year, month, day) {
   return year + "-" + twoDigit(month + 1) + "-" + twoDigit(day);
 }
 
-// 사용자가 입력한 글자를 HTML에 안전하게 넣기 위한 변환
+// HTML 특수문자 이스케이프
 function escapeText(text) {
   let div = document.createElement("div");
   div.textContent = text;
   return div.innerHTML;
 }
 
-// 내 일정 전체 읽기
+// 로그인 사용자 기준 일정 조회
 function getMemos() {
   let text = localStorage.getItem("memos_" + getLoginUser());
-  if (text == null) {
-    return {};
-  }
-  return JSON.parse(text);
+  return text == null ? {} : JSON.parse(text);
 }
 
-// 내 일정 전체 저장
+// 일정 저장
 function saveMemos(memos) {
   localStorage.setItem("memos_" + getLoginUser(), JSON.stringify(memos));
 }
 
-// 그 날짜가 마감인 장학금 목록
+// 특정 날짜 마감 장학금 조회
 function getDeadlines(dateText) {
   let result = [];
   for (let i = 0; i < scholarships.length; i++) {
@@ -52,12 +41,12 @@ function getDeadlines(dateText) {
   return result;
 }
 
-// 달력 그리기
+// 캘린더 렌더링
 function drawCalendar() {
   document.getElementById("cal-title").textContent = calYear + "년 " + (calMonth + 1) + "월";
 
-  let firstDay = new Date(calYear, calMonth, 1).getDay();        // 1일의 요일 (0 = 일요일)
-  let lastDate = new Date(calYear, calMonth + 1, 0).getDate();   // 이번 달 마지막 날짜
+  let firstDay = new Date(calYear, calMonth, 1).getDay();
+  let lastDate = new Date(calYear, calMonth + 1, 0).getDate();
 
   let now = new Date();
   let todayText = makeDateText(now.getFullYear(), now.getMonth(), now.getDate());
@@ -65,46 +54,34 @@ function drawCalendar() {
 
   let html = "<tr>";
 
-  // 1일 앞의 빈 칸
   for (let i = 0; i < firstDay; i++) {
     html += '<td class="empty-day"></td>';
   }
 
   for (let day = 1; day <= lastDate; day++) {
     let dateText = makeDateText(calYear, calMonth, day);
-    let week = (firstDay + day - 1) % 7;   // 요일
+    let week = (firstDay + day - 1) % 7;
 
     let cls = "day";
-    if (week == 0) {
-      cls += " sun";
-    }
-    if (week == 6) {
-      cls += " sat";
-    }
-    if (dateText == todayText) {
-      cls += " today";
-    }
-    if (dateText == calSelected) {
-      cls += " selected";
-    }
+    if (week == 0) cls += " sun";
+    if (week == 6) cls += " sat";
+    if (dateText == todayText) cls += " today";
+    if (dateText == calSelected) cls += " selected";
 
     html += '<td class="' + cls + '" onclick="selectDate(\'' + dateText + '\')">';
     html += '<span class="day-num">' + day + '</span>';
 
-    // 마감 장학금 개수
     let deadCount = getDeadlines(dateText).length;
     if (deadCount > 0) {
       html += '<span class="badge badge-dead">마감 ' + deadCount + '</span>';
     }
 
-    // 내 일정 개수
     if (memos[dateText] != undefined && memos[dateText].length > 0) {
       html += '<span class="badge badge-memo">일정 ' + memos[dateText].length + '</span>';
     }
 
     html += '</td>';
 
-    // 토요일이면 줄 바꿈
     if (week == 6 && day != lastDate) {
       html += "</tr><tr>";
     }
@@ -114,7 +91,7 @@ function drawCalendar() {
   document.getElementById("cal-body").innerHTML = html;
 }
 
-// 선택한 날짜의 내용(아래 상자) 그리기
+// 선택 날짜 상세 정보 렌더링
 function drawDay() {
   document.getElementById("day-title").textContent = calSelected + " 일정";
 
@@ -146,14 +123,14 @@ function drawDay() {
   document.getElementById("day-list").innerHTML = html;
 }
 
-// 날짜 칸을 눌렀을 때
+// 날짜 선택
 function selectDate(dateText) {
   calSelected = dateText;
   drawCalendar();
   drawDay();
 }
 
-// ◀ ▶ 버튼 (step: -1 또는 1)
+// 월 이동
 function moveMonth(step) {
   calMonth += step;
   if (calMonth < 0) {
@@ -167,7 +144,7 @@ function moveMonth(step) {
   drawCalendar();
 }
 
-// "오늘" 버튼
+// 오늘 날짜로 이동
 function goToday() {
   let now = new Date();
   calYear = now.getFullYear();
@@ -175,13 +152,11 @@ function goToday() {
   selectDate(makeDateText(calYear, calMonth, now.getDate()));
 }
 
-// 일정 "추가" 버튼
+// 일정 추가
 function addMemo() {
   let input = document.getElementById("memo-input");
   let text = input.value.trim();
-  if (text == "") {
-    return;
-  }
+  if (text == "") return;
 
   let memos = getMemos();
   if (memos[calSelected] == undefined) {
@@ -195,7 +170,7 @@ function addMemo() {
   drawDay();
 }
 
-// 일정 "삭제" 버튼 (index: 그 날짜의 몇 번째 일정인지)
+// 일정 삭제
 function deleteMemo(index) {
   let memos = getMemos();
   memos[calSelected].splice(index, 1);
@@ -208,8 +183,82 @@ function deleteMemo(index) {
   drawDay();
 }
 
-// 마이페이지 화면이 열릴 때 app.js의 showPage()가 불러줌
+// 마이페이지 진입 시 초기화
 function openMypage() {
   document.getElementById("mypage-title").textContent = "📅 " + getLoginUser() + "님의 마이페이지";
   goToday();
 }
+
+
+// --- [2] 메인 서비스 제어 로직 (필터, 페이지 전환 등) ---
+
+// 필터 조건 객체 생성
+function getCond() {
+  return {
+    gpa: document.getElementById("gpa").value,
+    income: document.getElementById("income").value,
+    major: document.getElementById("major").value,
+    region: document.getElementById("region").value,
+    children: document.getElementById("children").value,
+    schoolgrade: document.getElementById("schoolgrade").value
+  };
+}
+
+// 필터 적용
+function search() {
+  showCards(filterScholarships(scholarships, getCond()));
+}
+
+// 필터 초기화
+function resetFilter() {
+  document.querySelectorAll(".filter-select").forEach(el => el.value = "");
+  showCards(scholarships);
+}
+
+// 페이지 전환
+function showPage(pageId) {
+  if (pageId === "page-mypage" && getLoginUser() == null) {
+    alert("로그인이 필요해요.");
+    pageId = "page-login";
+  }
+
+  document.querySelectorAll(".page-view").forEach(page => {
+    page.hidden = page.id !== pageId;
+  });
+
+  document.querySelectorAll(".nav-btn").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === pageId);
+  });
+
+  if (pageId === "page-mypage") {
+    openMypage();
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// DOM 로드 후 초기 실행 및 이벤트 바인딩
+document.addEventListener("DOMContentLoaded", () => {
+  // 네비게이션 버튼 이벤트 바인딩
+  document.querySelectorAll(".nav-btn").forEach(button => {
+    button.addEventListener("click", () => showPage(button.dataset.page));
+  });
+
+  // 사이드바 토글
+  const sidebar = document.querySelector(".sidebar");
+  const sidebarToggle = document.getElementById("sidebar-toggle");
+  const pageContainer = document.querySelector(".container");
+
+  sidebarToggle.addEventListener("click", () => {
+    const collapsed = sidebar.classList.toggle("collapsed");
+    pageContainer.classList.toggle("sidebar-collapsed", collapsed);
+    const label = collapsed ? "메뉴 열기" : "메뉴 접기";
+    sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
+    sidebarToggle.setAttribute("aria-label", label);
+    sidebarToggle.title = label;
+  });
+
+  // 초기 실행
+  showCards(scholarships);
+  showPage("page-home");
+});
