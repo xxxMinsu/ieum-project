@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-XLSX = Path(r"C:\Users\rnjsd\OneDrive\첨부 파일\Desktop\지역별 장학금.xlsx")
+XLSX = ROOT/"장학금 정리.xlsx"
 NS = {
     "m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
     "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
