@@ -50,8 +50,6 @@ function drawCalendar() {
 
   let now = new Date();
   let todayText = makeDateText(now.getFullYear(), now.getMonth(), now.getDate());
-  let memos = getMemos();
-
   let html = "<tr>";
 
   for (let i = 0; i < firstDay; i++) {
@@ -74,10 +72,6 @@ function drawCalendar() {
     let deadCount = getDeadlines(dateText).length;
     if (deadCount > 0) {
       html += '<span class="badge badge-dead">마감 ' + deadCount + '</span>';
-    }
-
-    if (memos[dateText] != undefined && memos[dateText].length > 0) {
-      html += '<span class="badge badge-memo">일정 ' + memos[dateText].length + '</span>';
     }
 
     html += '</td>';
@@ -103,18 +97,6 @@ function drawDay() {
     html += '  <span class="badge badge-dead">마감</span>';
     html += '  <span class="item-text">' + deads[i].name + ' <small>(' + deads[i].org + ')</small></span>';
     html += '</div>';
-  }
-
-  let memos = getMemos();
-  let list = memos[calSelected];
-  if (list != undefined) {
-    for (let i = 0; i < list.length; i++) {
-      html += '<div class="day-item item-memo">';
-      html += '  <span class="badge badge-memo">일정</span>';
-      html += '  <span class="item-text">' + escapeText(list[i]) + '</span>';
-      html += '  <button type="button" class="del-btn" onclick="deleteMemo(' + i + ')">삭제</button>';
-      html += '</div>';
-    }
   }
 
   if (html == "") {
@@ -152,41 +134,122 @@ function goToday() {
   selectDate(makeDateText(calYear, calMonth, now.getDate()));
 }
 
-// 일정 추가
-function addMemo() {
-  let input = document.getElementById("memo-input");
-  let text = input.value.trim();
-  if (text == "") return;
+// 마이페이지 전용 캘린더 상태
+let myCalYear;
+let myCalMonth;
+let myCalSelected;
 
-  let memos = getMemos();
-  if (memos[calSelected] == undefined) {
-    memos[calSelected] = [];
+function getMyFavoriteDeadlines(dateText) {
+  const favoriteIds = typeof getFavoriteIds === "function" ? getFavoriteIds().map(String) : [];
+  return scholarships.filter(function (s) {
+    return s.deadline === dateText && favoriteIds.includes(String(s.id));
+  });
+}
+
+function drawMyCalendar() {
+  if (myCalYear == null || myCalMonth == null) return;
+  document.getElementById("my-cal-title").textContent = myCalYear + "년 " + (myCalMonth + 1) + "월";
+
+  const firstDay = new Date(myCalYear, myCalMonth, 1).getDay();
+  const lastDate = new Date(myCalYear, myCalMonth + 1, 0).getDate();
+  const now = new Date();
+  const todayText = makeDateText(now.getFullYear(), now.getMonth(), now.getDate());
+  const memos = getMemos();
+  let html = "<tr>";
+
+  for (let i = 0; i < firstDay; i++) html += '<td class="empty-day"></td>';
+
+  for (let day = 1; day <= lastDate; day++) {
+    const dateText = makeDateText(myCalYear, myCalMonth, day);
+    const week = (firstDay + day - 1) % 7;
+    let cls = "day";
+    if (week === 0) cls += " sun";
+    if (week === 6) cls += " sat";
+    if (dateText === todayText) cls += " today";
+    if (dateText === myCalSelected) cls += " selected";
+
+    html += '<td class="' + cls + '" onclick="selectMyDate(\'' + dateText + '\')">';
+    html += '<span class="day-num">' + day + '</span>';
+    const deadlineCount = getMyFavoriteDeadlines(dateText).length;
+    if (deadlineCount > 0) html += '<span class="badge badge-dead">마감 ' + deadlineCount + '</span>';
+    const memoCount = Array.isArray(memos[dateText]) ? memos[dateText].length : 0;
+    if (memoCount > 0) html += '<span class="badge badge-memo">메모 ' + memoCount + '</span>';
+    html += '</td>';
+
+    if (week === 6 && day !== lastDate) html += "</tr><tr>";
   }
-  memos[calSelected].push(text);
-  saveMemos(memos);
 
+  html += "</tr>";
+  document.getElementById("my-cal-body").innerHTML = html;
+}
+
+function drawMyDay() {
+  if (!myCalSelected) return;
+  document.getElementById("my-day-title").textContent = myCalSelected + " 일정";
+  const deadlines = getMyFavoriteDeadlines(myCalSelected);
+  let html = deadlines.map(function (s) {
+    return '<div class="day-item item-dead"><span class="badge badge-dead">마감</span>' +
+      '<span class="item-text">' + escapeText(s.name || "장학금") + ' <small>(' + escapeText(s.org || "기관 미상") + ')</small></span></div>';
+  }).join("");
+
+  const memos = getMemos();
+  const notes = Array.isArray(memos[myCalSelected]) ? memos[myCalSelected] : [];
+  for (let i = 0; i < notes.length; i++) {
+    html += '<div class="day-item item-memo"><span class="badge badge-memo">메모</span>' +
+      '<span class="item-text">' + escapeText(notes[i]) + '</span>' +
+      '<button type="button" class="del-btn" onclick="deleteMyMemo(' + i + ')">삭제</button></div>';
+  }
+
+  if (html === "") html = '<p class="empty">이 날짜에 찜한 장학금 마감이나 메모가 없어요.</p>';
+  document.getElementById("my-day-list").innerHTML = html;
+}
+
+function selectMyDate(dateText) {
+  myCalSelected = dateText;
+  drawMyCalendar();
+  drawMyDay();
+}
+
+function moveMyMonth(step) {
+  myCalMonth += step;
+  if (myCalMonth < 0) { myCalMonth = 11; myCalYear--; }
+  if (myCalMonth > 11) { myCalMonth = 0; myCalYear++; }
+  drawMyCalendar();
+}
+
+function goMyToday() {
+  const now = new Date();
+  myCalYear = now.getFullYear();
+  myCalMonth = now.getMonth();
+  selectMyDate(makeDateText(myCalYear, myCalMonth, now.getDate()));
+}
+
+function addMyMemo() {
+  const input = document.getElementById("my-memo-input");
+  const text = input.value.trim();
+  if (!text || !myCalSelected) return;
+  const memos = getMemos();
+  if (!Array.isArray(memos[myCalSelected])) memos[myCalSelected] = [];
+  memos[myCalSelected].push(text);
+  saveMemos(memos);
   input.value = "";
-  drawCalendar();
-  drawDay();
+  drawMyCalendar();
+  drawMyDay();
 }
 
-// 일정 삭제
-function deleteMemo(index) {
-  let memos = getMemos();
-  memos[calSelected].splice(index, 1);
-  if (memos[calSelected].length == 0) {
-    delete memos[calSelected];
-  }
+function deleteMyMemo(index) {
+  const memos = getMemos();
+  if (!Array.isArray(memos[myCalSelected])) return;
+  memos[myCalSelected].splice(index, 1);
+  if (memos[myCalSelected].length === 0) delete memos[myCalSelected];
   saveMemos(memos);
-
-  drawCalendar();
-  drawDay();
+  drawMyCalendar();
+  drawMyDay();
 }
 
-// 마이페이지 진입 시 초기화
 function openMypage() {
-  document.getElementById("mypage-title").textContent = "📅 " + getLoginUser() + "님의 마이페이지";
-  goToday();
+  document.getElementById("mypage-title").textContent = getLoginUser() + "님의 마이페이지";
+  goMyToday();
 }
 
 

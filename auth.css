@@ -212,3 +212,38 @@
 .page-view[hidden] {
   display: none;
 }
+
+/* ---------- 마이페이지 찜 목록 ---------- */
+#page-mypage > h2 {
+  margin-bottom: 6px;
+}
+.mypage-description {
+  margin: 0 0 14px;
+  color: #667085;
+}
+#page-mypage .favorites-section {
+  margin: 0 0 16px;
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+.favorites-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.favorites-heading h3 {
+  margin: 0;
+}
+#favorite-count {
+  padding: 3px 9px;
+  border-radius: 12px;
+  background: #e8f0ff;
+  color: #315fbd;
+  font-size: 13px;
+}
+#page-mypage #favorite-list {
+  margin-top: 0;
+}

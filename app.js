@@ -48,6 +48,11 @@ function showPage(pageId) {
     openMypage();
   }
 
+  // 전체 장학금 마감일을 보여주는 공개 일정 페이지
+  if (pageId === "page-calendar") {
+    goToday();
+  }
+
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
