@@ -3,11 +3,16 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 XLSX = ROOT/"장학금 정리.xlsx"
 =======
 XLSX = ROOT / "지역별 장학금.xlsx"
 >>>>>>> Stashed changes
+=======
+XLSX = Path(r"장학금 정리.xlsx")
+
+>>>>>>> 068cf10cc7ecb946080c44b1d6e580b2bd1fb3fd
 NS = {
     "m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
     "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
