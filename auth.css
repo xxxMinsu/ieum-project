@@ -212,3 +212,37 @@
 .page-view[hidden] {
   display: none;
 }
+
+#page-mypage > h2 {
+  margin: 0 0 8px;
+  color: #2b6cb0;
+}
+.mypage-description {
+  margin: 0 0 16px;
+  color: #718096;
+}
+#page-mypage .favorites-section {
+  margin: 0 0 20px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+.favorites-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.favorites-heading h3 {
+  margin: 0;
+}
+#favorite-count {
+  color: #718096;
+  font-size: 14px;
+}
+#favorite-list {
+  margin-top: 0;
+}

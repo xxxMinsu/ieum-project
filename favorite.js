@@ -128,7 +128,6 @@ function setupFavoriteSection() {
     return;
   }
 
-  let title = document.getElementById("mypage-title");
   let section = document.createElement("section");
 
   section.className = "favorites-section";
@@ -141,8 +140,8 @@ function setupFavoriteSection() {
     "</div>" +
     '<div class="scholarship-grid" id="favorite-list"></div>';
 
-  // 마이페이지 제목 바로 아래에 넣는다.
-  title.insertAdjacentElement("afterend", section);
+  // 마이페이지 설명 바로 아래, 캘린더 위에 찜 목록을 둔다.
+  document.querySelector("#page-mypage .mypage-description").insertAdjacentElement("afterend", section);
 }
 
 
@@ -228,6 +227,8 @@ function toggleFavorite(id) {
 
   renderFavoriteScholarships();
   refreshFavoriteButtons();
+  drawMyCalendar();
+  drawMyDay();
 }
 
 
