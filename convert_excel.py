@@ -3,7 +3,11 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+<<<<<<< Updated upstream
 XLSX = ROOT/"장학금 정리.xlsx"
+=======
+XLSX = ROOT / "지역별 장학금.xlsx"
+>>>>>>> Stashed changes
 NS = {
     "m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
     "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
@@ -129,7 +133,7 @@ def main():
     def get(row, header):
         col = headers.get(header)
         return str(row.get(col, "") or "").strip() if col else ""
-    required = ["장학금명", "지역", "운영기관", "지원대상", "자격조건", "지원내용", "모집시기(11월 기준)", "신청처"]
+    required = ["ID", "장학금명", "지역", "운영기관", "지원대상", "자격조건", "지원내용", "접수마감일", "모집시기·비고", "신청처"]
     missing = [h for h in required if h not in headers]
     if missing:
         raise SystemExit("예상한 열을 찾지 못했습니다: " + ", ".join(missing) + " / 시트: " + sheet_name)
@@ -149,7 +153,7 @@ def main():
         target = get(row, "지원대상")
         eligibility = get(row, "자격조건")
         support = get(row, "지원내용")
-        schedule = get(row, "모집시기(11월 기준)")
+        schedule = get(row, "모집시기·비고")
         combined = target + " " + eligibility + " " + name
         condition_parts = [x for x in (target, eligibility, ("지원내용: " + support) if support else "",
                                        ("모집시기: " + schedule) if schedule else "") if x]
@@ -168,7 +172,7 @@ def main():
             "minGrade": infer_grade(combined),
             "amount": None,
             "amountText": summarize_amount(support),
-            "deadline": parse_deadline(get(row, "마감일")) or parse_deadline(schedule),
+            "deadline": parse_deadline(get(row, "접수마감일")) or parse_deadline(schedule),
             "condition": " / ".join(condition_parts) or "공고 참고",
             "link": urls[0] if urls else "",
             "applyText": apply_text,
