@@ -295,3 +295,28 @@ body {
 .sidebar {
     transition: none;
 }
+
+.service-header {
+  text-align: center;       /* 헤더 안의 로고와 문구를 가운데로 */
+  padding: 20px 24px;
+}
+
+.service-header h1 {
+  margin: 0;
+}
+
+.logo-link {
+  display: inline-block;
+  line-height: 0;          /* 이미지 아래 불필요한 빈 줄 방지 */
+}
+
+.logo-link:hover {
+  opacity: 0.8;
+}
+
+.logo-img {
+  height: 100px;            /* 로고 크기에 맞게 조절 */
+  width: auto;             /* 가로는 비율에 맞춰 자동 */
+  display: block;
+  margin: 0 auto;
+}
