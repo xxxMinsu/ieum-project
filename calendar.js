@@ -50,8 +50,6 @@ function drawCalendar() {
 
   let now = new Date();
   let todayText = makeDateText(now.getFullYear(), now.getMonth(), now.getDate());
-  let memos = getMemos();
-
   let html = "<tr>";
 
   for (let i = 0; i < firstDay; i++) {
@@ -74,10 +72,6 @@ function drawCalendar() {
     let deadCount = getDeadlines(dateText).length;
     if (deadCount > 0) {
       html += '<span class="badge badge-dead">마감 ' + deadCount + '</span>';
-    }
-
-    if (memos[dateText] != undefined && memos[dateText].length > 0) {
-      html += '<span class="badge badge-memo">일정 ' + memos[dateText].length + '</span>';
     }
 
     html += '</td>';
@@ -103,18 +97,6 @@ function drawDay() {
     html += '  <span class="badge badge-dead">마감</span>';
     html += '  <span class="item-text">' + deads[i].name + ' <small>(' + deads[i].org + ')</small></span>';
     html += '</div>';
-  }
-
-  let memos = getMemos();
-  let list = memos[calSelected];
-  if (list != undefined) {
-    for (let i = 0; i < list.length; i++) {
-      html += '<div class="day-item item-memo">';
-      html += '  <span class="badge badge-memo">일정</span>';
-      html += '  <span class="item-text">' + escapeText(list[i]) + '</span>';
-      html += '  <button type="button" class="del-btn" onclick="deleteMemo(' + i + ')">삭제</button>';
-      html += '</div>';
-    }
   }
 
   if (html == "") {
