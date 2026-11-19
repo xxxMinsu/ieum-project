@@ -1,0 +1,56 @@
+/* 새 맞춤 장학금 페이지에만 적용한다. 기존 페이지 스타일은 변경하지 않는다. */
+#page-personal { color: #243246; }
+#page-personal [hidden] { display: none !important; }
+#page-personal .personal-intro { margin-bottom: 24px; }
+#page-personal h2 { font-size: clamp(25px, 4vw, 34px); margin: 8px 0 14px; }
+#page-personal p { line-height: 1.75; }
+#page-personal .personal-eyebrow { color: #3157b4; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+#page-personal .personal-panel { background: #fff; border: 1px solid #dce3ef; padding: clamp(20px, 4vw, 36px); border-radius: 18px; margin-bottom: 28px; }
+#page-personal .personal-progress-top { display: flex; justify-content: space-between; gap: 16px; color: #53627b; font-size: 14px; }
+#page-personal progress { width: 100%; height: 10px; margin: 14px 0 30px; accent-color: #3157b4; }
+#page-personal fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+#page-personal legend { font-size: clamp(19px, 3vw, 24px); font-weight: 700; padding: 0; margin-bottom: 24px; line-height: 1.5; }
+#page-personal .personal-option { display: block; margin-bottom: 12px; position: relative; cursor: pointer; }
+#page-personal .personal-option input { position: absolute; left: 17px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; accent-color: #3157b4; }
+#page-personal .personal-option span { display: flex; align-items: center; gap: 12px; padding: 18px 16px 18px 46px; border: 1px solid #dce3ef; border-radius: 12px; background: #fafbfe; line-height: 1.6; transition: background .15s; }
+#page-personal .personal-option b { color: #3157b4; }
+#page-personal .personal-option input:checked + span { border-color: #3157b4; background: #edf2ff; }
+#page-personal .personal-option input:focus-visible + span { outline: 3px solid #7798ef; outline-offset: 3px; }
+#page-personal .personal-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; }
+#page-personal button { font: inherit; cursor: pointer; }
+#page-personal .personal-primary, #page-personal .personal-secondary { padding: 12px 20px; border-radius: 9px; min-height: 44px; font-weight: 700; }
+#page-personal .personal-primary { background: #3157b4; color: white; border: 1px solid #3157b4; }
+#page-personal .personal-secondary { background: #fff; color: #3157b4; border: 1px solid #b6c5e6; }
+#page-personal button:disabled { opacity: .45; cursor: not-allowed; }
+#page-personal button:focus-visible { outline: 3px solid #7798ef; outline-offset: 3px; }
+#personal-error { color: #b32432; min-height: 25px; margin: 12px 0; }
+#personal-type { font-size: 25px; margin: 10px 0; }
+#personal-summary { color: #53627b; font-size: 14px; }
+#page-personal .personal-result-tools { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+#page-personal .personal-result-tools label { cursor: pointer; font-size: 14px; }
+#page-personal .personal-notice { font-size: 14px; color: #53627b; background: #f2f5fb; border-radius: 10px; padding: 15px 18px; margin: 14px 0 24px; }
+/* 추천 카드만 작게 표시한다. 카드가 적어도 화면 전체로 늘어나지 않는다. */
+#page-personal #personal-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(0, 200px)); gap: 12px; align-items: start; justify-content: start; }
+@media (max-width: 450px) {
+  #page-personal #personal-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+@media (max-width: 320px) {
+  #page-personal #personal-cards { grid-template-columns: minmax(0, 200px); }
+}
+#page-personal .personal-recommendation { display: flex; flex-direction: column; min-width: 0; }
+#page-personal .personal-status { margin: 8px 0; font-size: 12px; color: #53627b; }
+#page-personal .personal-card-slot { flex: 1; display: flex; flex-direction: column; }
+#page-personal .personal-card-slot > .scholarship-card { box-sizing: border-box; flex: none; width: 100%; max-width: 200px; min-width: 0; height: auto; min-height: 0; margin: 0; padding: 12px; border-radius: 10px; overflow-wrap: anywhere; }
+#page-personal #personal-cards .card-header { gap: 6px; flex-wrap: wrap; padding: 0; margin-bottom: 8px; }
+#page-personal #personal-cards .card-tag,
+#page-personal #personal-cards .d-day { font-size: 11px; padding: 3px 6px; }
+#page-personal #personal-cards .card-body { padding: 0; min-height: 0; }
+#page-personal #personal-cards .card-title { font-size: 15px; line-height: 1.4; margin: 0 0 6px; }
+#page-personal #personal-cards .card-org { font-size: 12px; line-height: 1.5; margin: 0 0 6px; }
+#page-personal #personal-cards .card-info { font-size: 14px; line-height: 1.5; margin: 0; }
+#page-personal #personal-cards .card-footer { padding: 8px 0 0; margin-top: 8px; }
+#page-personal #personal-cards .detail-btn { box-sizing: border-box; font-size: 12px; padding: 7px 10px; min-height: 0; }
+#personal-more { display: block; margin: 28px auto; }
+#page-personal .personal-empty { grid-column: 1 / -1; padding: 30px 18px; border: 1px dashed #b6c5e6; border-radius: 12px; }
+@media (max-width: 480px) { #page-personal .personal-primary, #page-personal .personal-secondary { padding: 12px; } }
+

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -13,6 +13,7 @@
     <style>
     	@import url(auth.css);
     </style>
+    <link rel="stylesheet" href="personal.css">
 </head>
 <body>
 
@@ -34,6 +35,7 @@
             <nav class="nav-form" aria-label="주 메뉴">
                 <button type="button" class="nav-btn active" data-page="page-home">🏠 메인 홈</button>
                 <button type="button" class="nav-btn" data-page="page-intro">서비스 소개</button>
+                <button type="button" class="nav-btn" data-page="page-personal">나의 맞춤 장학금</button>
                 <button type="button" class="nav-btn" data-page="page-calendar">📅 장학금 일정 확인</button>
                 <button type="button" class="nav-btn" data-page="page-mypage">마이페이지</button>
             </nav>
@@ -144,6 +146,41 @@
                     <div id="day-list"></div>
                 </div>
             </section>
+            <section class="page-view" id="page-personal" aria-labelledby="personal-heading" hidden>
+                <div class="personal-intro">
+                    <p class="personal-eyebrow">나에게 맞는 장학금 찾기 · 5문항</p>
+                    <h2 id="personal-heading">나의 맞춤 장학금</h2>
+                    <p>평소의 나와 가까운 답을 골라 보세요. 장학금을 선택하는 성향을 알아보고 관련 장학금을 추천해 드려요.</p>
+                </div>
+                <div id="personal-test" class="personal-panel">
+                    <div class="personal-progress-top"><span id="personal-step"></span><span>약 1분</span></div>
+                    <progress id="personal-progress" max="5" value="1" aria-label="검사 진행 상황"></progress>
+                    <form id="personal-form">
+                        <fieldset id="personal-question"></fieldset>
+                        <p id="personal-error" role="alert"></p>
+                        <div class="personal-actions">
+                            <button type="button" id="personal-prev" class="personal-secondary">이전</button>
+                            <button type="submit" id="personal-next" class="personal-primary">다음 질문</button>
+                        </div>
+                    </form>
+                </div>
+                <div id="personal-result" hidden>
+                    <div class="personal-panel">
+                        <p class="personal-eyebrow">나의 장학금 탐색 성향</p>
+                        <h3 id="personal-type" tabindex="-1"></h3>
+                        <p id="personal-description"></p>
+                        <p id="personal-summary"></p>
+                        <button type="button" id="personal-retry" class="personal-secondary">다시 검사하기</button>
+                    </div>
+                    <div class="personal-result-tools">
+                        <h3 id="personal-count" aria-live="polite"></h3>
+                        <label><input type="checkbox" id="personal-expired"> 마감된 장학금도 보기</label>
+                    </div>
+                    <p class="personal-notice">추천은 성향과 공고의 키워드를 비교한 탐색용 결과이며, 지원 자격이나 합격 가능성을 의미하지 않습니다. 성적·소득·전공·거주지·학년·가족 요건은 공식 공고에서 반드시 확인하세요. 날짜가 없는 공고는 모집 여부 확인이 필요합니다.</p>
+                    <div id="personal-cards" class="scholarship-grid"></div>
+                    <button type="button" id="personal-more" class="personal-secondary" hidden>추천 더 보기</button>
+                </div>
+            </section>
 
             <section class="page-view" id="page-mypage" hidden>
                 <h2 id="mypage-title">마이페이지</h2>
@@ -217,5 +254,6 @@
     <script src="calendar.js"></script>
     <script src="favorite.js"></script>
     <script src="app.js"></script>
+    <script src="personal.js"></script>
 </body>
 </html>
