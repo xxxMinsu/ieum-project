@@ -40,18 +40,8 @@ function filterScholarships(list, cond) {
       ok = false;
     }
 
-    // 성적: 내 성적이 필요 성적보다 낮으면 제외
-    if (cond.gpa != "" && Number(cond.gpa) < s.minGpa) {
-      ok = false;
-    }
-
     // 자녀수: 내 자녀수가 필요 자녀수보다 적으면 제외
     if (cond.children != "" && Number(cond.children) < s.minChildren) {
-      ok = false;
-    }
-
-    // 학년: 내 학년이 신청 가능한 최소 학년보다 낮으면 제외
-    if (cond.schoolgrade != "" && Number(cond.schoolgrade) < s.minGrade) {
       ok = false;
     }
 
