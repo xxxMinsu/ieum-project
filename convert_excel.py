@@ -3,7 +3,11 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-XLSX = ROOT / "지역별 장학금(원본).xlsx"
+XLSX_FILES = [
+    ROOT / "지역별 장학금(원본).xlsx",
+    ROOT / "지역별 장학금.xlsx",
+]
+XLSX = ROOT / "지역별 장학금.xlsx"
 NS = {
     "m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
     "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
@@ -121,21 +125,20 @@ def infer_major(text):
         return "예체능계열"
     return "전체"
 
-def main():
-    sheet_name, rows = read_first_sheet(XLSX)
+def convert_rows(rows, sheet_name):
     if not rows:
         raise SystemExit("첫 번째 시트에 데이터가 없습니다.")
     headers = {v: k for k, v in rows[0].items()}
     def get(row, header):
         col = headers.get(header)
         return str(row.get(col, "") or "").strip() if col else ""
-    required = ["ID", "장학금명", "지역", "운영기관", "지원대상", "자격조건", "지원내용", "접수마감일", "모집시기·비고", "신청처"]
+    required = ["ID", "장학금명", "지역", "운영기관", "지원대상", "지원내용", "접수마감일", "모집시기·비고", "신청처"]
     missing = [h for h in required if h not in headers]
     if missing:
         raise SystemExit("예상한 열을 찾지 못했습니다: " + ", ".join(missing) + " / 시트: " + sheet_name)
 
-    items = []
     skipped = []
+    items = []
     for row in rows[1:]:
         name = get(row, "장학금명")
         if not name:
@@ -147,7 +150,9 @@ def main():
         region_src = get(row, "지역")
         region = "전국" if "전국" in region_src else region_src
         target = get(row, "지원대상")
-        eligibility = get(row, "자격조건")
+        # 원본 파일은 '자격조건' 열을 쓰고, 더미 파일은 '지원대상' 열이
+        # 중복으로 들어 있으므로 자격조건 값이 없을 때 지원대상을 사용한다.
+        eligibility = get(row, "자격조건") or get(row, "지원대상")
         support = get(row, "지원내용")
         schedule = get(row, "모집시기·비고")
         combined = target + " " + eligibility + " " + name
@@ -176,9 +181,26 @@ def main():
             "verified": get(row, "확인상태"),
         })
 
+    return items, skipped
+
+
+def main():
+    items = []
+    skipped = []
+    sheet_names = []
+    for xlsx in XLSX_FILES:
+        if not xlsx.exists():
+            raise SystemExit("엑셀 파일을 찾을 수 없습니다: " + str(xlsx))
+        sheet_name, rows = read_first_sheet(xlsx)
+        sheet_names.append(sheet_name)
+        file_items, file_skipped = convert_rows(rows, sheet_name)
+        items.extend(file_items)
+        skipped.extend(file_skipped)
+        print(f"파일: {xlsx.name} / 시트: {sheet_name} / 변환: {len(file_items)}건")
+
     manual_output = ROOT / "manual-data.json"
     manual_output.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"시트: {sheet_name}")
+    print(f"처리한 시트: {', '.join(sheet_names)}")
     print(f"manual-data.json에 저장한 장학금: {len(items)}건")
     print(f"대출 이자 지원 등 제외: {len(skipped)}건")
     print(f"출력: {manual_output}")
