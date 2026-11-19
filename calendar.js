@@ -299,29 +299,3 @@ function showPage(pageId) {
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
-
-// DOM 로드 후 초기 실행 및 이벤트 바인딩
-document.addEventListener("DOMContentLoaded", () => {
-  // 네비게이션 버튼 이벤트 바인딩
-  document.querySelectorAll(".nav-btn").forEach(button => {
-    button.addEventListener("click", () => showPage(button.dataset.page));
-  });
-
-  // 사이드바 토글
-  const sidebar = document.querySelector(".sidebar");
-  const sidebarToggle = document.getElementById("sidebar-toggle");
-  const pageContainer = document.querySelector(".container");
-
-  sidebarToggle.addEventListener("click", () => {
-    const collapsed = sidebar.classList.toggle("collapsed");
-    pageContainer.classList.toggle("sidebar-collapsed", collapsed);
-    const label = collapsed ? "메뉴 열기" : "메뉴 접기";
-    sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
-    sidebarToggle.setAttribute("aria-label", label);
-    sidebarToggle.title = label;
-  });
-
-  // 초기 실행
-  showCards(scholarships);
-  showPage("page-home");
-});
