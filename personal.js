@@ -1,5 +1,4 @@
-// 나의 맞춤 장학금: 질문, 성향 분석, 추천, 메뉴 연결을 이 파일에서 처리한다.
-// data.js와 card.js, 기존 app.js 다음에 불러온다. 서버와 개인정보 저장은 사용하지 않는다.
+// 맞춤 장학금 검사
 (() => {
   'use strict';
   const types = {
@@ -8,7 +7,7 @@
     talent: { name: '반짝이는 재능 도전형', description: '나만의 재능과 진로를 살려 새로운 기회를 경험하는 것을 좋아해요.', keywords: ['예술', '예체능', '음악', '체육', '특기', '재능', '창업', '글로벌', '해외', '진로', '멘토링'] },
     service: { name: '함께하는 나눔 실천형', description: '사람들과 협력하며 지역과 사회에 좋은 영향을 주는 활동에서 보람을 느껴요.', keywords: ['봉사', '사회공헌', '나눔', '리더', '멘토', '공익', '지역사회', '사회참여', '소셜'] }
   };
-  // 각 선택지의 성향 순서는 문항마다 바꿔, 같은 위치만 고르는 편향을 줄였다.
+  // 선택지 순서 섞기
   const questions = [
     { title: '장학금을 받는다면 가장 먼저 하고 싶은 일은?', options: [['life', '생활비와 등록금 걱정을 덜고 싶어요.'], ['study', '공부와 연구에 더 집중하고 싶어요.'], ['talent', '꿈꾸던 대회나 새로운 경험에 도전하고 싶어요.'], ['service', '봉사와 나눔 활동을 꾸준히 이어가고 싶어요.']] },
     { title: '바쁜 학기 중 자유 시간이 생겼어요. 나는?', options: [['talent', '관심 분야의 작품이나 프로젝트를 만들어요.'], ['service', '친구들과 의미 있는 활동을 계획해요.'], ['study', '어려웠던 과목을 복습하며 실력을 쌓아요.'], ['life', '이번 달 지출과 앞으로의 계획을 정리해요.']] },
@@ -44,30 +43,27 @@
     return { scores, leaders };
   }
 
-  // 숫자 확률을 만들어 내지 않고, 실제로 발견한 키워드를 근거로 순위를 정한다.
+  // 키워드 점수 계산
   function getRecommendation(s) {
     const text = [s.name, s.condition, s.major].filter(Boolean).join(' ');
     let score = 0;
-    const reasons = [];
     order.forEach(key => {
       if (!profile.scores[key]) return;
       const matched = types[key].keywords.filter(word => text.includes(word));
       if (matched.length) {
         score += profile.scores[key] * Math.min(matched.length, 3);
-        reasons.push({ key, words: matched.slice(0, 2), weight: profile.scores[key] });
       }
     });
-    reasons.sort((a, b) => b.weight - a.weight);
-    return { item: s, score, reasons };
+    return { item: s, score };
   }
 
   function deadlineState(s) {
-    // 날짜 없음 = 모집 중이 아니라 일정 미확인으로 구분한다.
-    if (!s.deadline) return { group: 1, time: Infinity, label: '모집 일정 확인 필요' };
+    // 마감 상태 구분
+    if (!s.deadline) return { group: 1, time: Infinity };
     const d = new Date(s.deadline + 'T00:00:00');
-    if (Number.isNaN(d.getTime())) return { group: 1, time: Infinity, label: '모집 일정 확인 필요' };
+    if (Number.isNaN(d.getTime())) return { group: 1, time: Infinity };
     const today = new Date(); today.setHours(0, 0, 0, 0);
-    return d < today ? { group: 2, time: d.getTime(), label: '마감된 공고 · 다음 모집 참고용' } : { group: 0, time: d.getTime(), label: '데이터상 마감 전 · 모집 여부 확인' };
+    return d < today ? { group: 2, time: d.getTime() } : { group: 0, time: d.getTime() };
   }
 
   function renderRecommendations() {
@@ -94,12 +90,9 @@
     ranked.slice(0, visibleCount).forEach(result => {
       const wrap = document.createElement('article');
       wrap.className = 'personal-recommendation';
-      const status = document.createElement('p');
-      status.className = 'personal-status';
-      status.textContent = deadlineState(result.item).label;
       const card = document.createElement('div');
       card.className = 'personal-card-slot';
-      // 기존 카드 함수를 재사용하되 데이터 문자열은 HTML로 실행되지 않게 처리한다.
+      // 카드 데이터 이스케이프
       const safe = {};
       Object.entries(result.item).forEach(([key, value]) => { safe[key] = typeof value === 'string' ? escapeHTML(value) : value; });
       try {
@@ -107,7 +100,7 @@
         safe.link = ['http:', 'https:'].includes(url.protocol) ? escapeHTML(url.href) : '';
       } catch (_) { safe.link = ''; }
       card.innerHTML = makeCard(safe);
-      wrap.append(reason, status, card);
+      wrap.append(card);
       box.append(wrap);
     });
     if (!ranked.length) {
@@ -134,7 +127,7 @@
   function init() {
     if (!$('page-personal')) return;
     const nav = document.querySelector('[data-page="page-personal"]');
-    // 기존 app.js에 페이지 ID가 하드코딩되어 있어도 새 메뉴가 열리도록 연결한다.
+    // 맞춤 메뉴 연결
     nav.addEventListener('click', event => {
       event.preventDefault();
       event.stopImmediatePropagation();
