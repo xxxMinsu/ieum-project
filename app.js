@@ -1,12 +1,10 @@
 // 현재 선택한 조건 읽기
 function getCond() {
   let cond = {};
-  cond.gpa = document.getElementById("gpa").value;
   cond.income = document.getElementById("income").value;
   cond.major = document.getElementById("major").value;
   cond.region = document.getElementById("region").value;
   cond.children = document.getElementById("children").value;
-  cond.schoolgrade = document.getElementById("schoolgrade").value;
   return cond;
 }
 
@@ -18,12 +16,10 @@ function search() {
 
 // "초기화" 버튼
 function resetFilter() {
-  document.getElementById("gpa").value = "";
   document.getElementById("income").value = "";
   document.getElementById("major").value = "";
   document.getElementById("region").value = "";
   document.getElementById("children").value = "";
-  document.getElementById("schoolgrade").value = "";
   showCards(scholarships);
 }
 
