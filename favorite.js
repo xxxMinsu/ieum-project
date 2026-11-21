@@ -1,4 +1,3 @@
-
 // 장학금마다 서로 다른 ID 부여
 // API 장학금 중에는 ID가 없는 항목이 있으므로
 // 기존 ID가 없거나 중복되면 별도의 ID를 만든다.
@@ -43,8 +42,6 @@ scholarships.forEach(function (s) {
 
 
 //로그인한 사용자의 찜 목록 읽기
-
-
 function getFavoriteIds() {
   let user = getLoginUser();
 
@@ -57,7 +54,6 @@ function getFavoriteIds() {
     let ids = JSON.parse(text || "[]");
 
     if (Array.isArray(ids)) {
-      // 이전 오류로 저장된 잘못된 값은 제외한다.
       return ids.map(String).filter(function (id) {
         return id != "undefined" && id != "null" && id != "";
       });
