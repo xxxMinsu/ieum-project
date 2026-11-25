@@ -5803,3 +5803,32 @@ let scholarships = [
     "source": "api"
   }
 ];
+
+function removeExpiredScholarships(items) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Seoul",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+
+  const get = (type) => parts.find((part) => part.type === type).value;
+  const today = `${get("year")}-${get("month")}-${get("day")}`;
+  const cutoff = Date.parse(`${today}T00:00:00Z`) - 7 * 24 * 60 * 60 * 1000;
+
+  return items.filter(({ deadline }) => {
+    // 마감일이 없거나 올바른 날짜가 아니면 남겨 둔다.
+    if (typeof deadline !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(deadline)) {
+      return true;
+    }
+
+    const date = Date.parse(`${deadline}T00:00:00Z`);
+    if (!Number.isFinite(date) || new Date(date).toISOString().slice(0, 10) !== deadline) {
+      return true;
+    }
+
+    return date >= cutoff;
+  });
+}
+
+scholarships = removeExpiredScholarships(scholarships);
