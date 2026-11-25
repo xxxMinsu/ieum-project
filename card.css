@@ -122,6 +122,9 @@
 .card-gray { border-color: #a0aec0; }
 .card-gray .d-day { background-color: #edf2f7; color: #4a5568; }
 
+.card-blue { border-color: #3182ce; }
+.card-blue .d-day { background-color: #bee3f8; color: #2c5282; }
+
 .empty {
     grid-column: 1 / -1;
     color: #718096;
