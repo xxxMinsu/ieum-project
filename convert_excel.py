@@ -4,7 +4,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 XLSX_FILES = [
-    ROOT / "지역별 장학금(원본).xlsx",
     ROOT / "지역별 장학금.xlsx",
 ]
 XLSX = ROOT / "지역별 장학금.xlsx"
