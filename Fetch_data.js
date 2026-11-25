@@ -72,7 +72,11 @@ function toScholarship(item) {
   if (!regions.length) notes.push("대상 지역은 공고에서 확인하세요");
   notes.push("학년·소득 조건은 공고에서 확인하세요");
 
+  const eligibilityText = get("name") + " " + get("keywords") + " " + get("explain");
+
   return {
+    scholarshipType: "national",
+    lowIncome: /저소득|기초\s*생활|차상위|교육급여|수급자/.test(eligibilityText),
     region: regions.length === 0 ? "전국" : regions.length === 1 ? regions[0] : regions[0] + " 외",
     regions: regions.length ? regions : ["전국"],  // 필터가 지역을 비교할 때 쓰는 목록
     sigungu: "",
