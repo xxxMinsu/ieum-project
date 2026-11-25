@@ -149,6 +149,16 @@ body {
             align-items: center;
         }
 
+        .filter-form .filter-select {
+            flex: 1 1 150px;
+            min-width: 145px;
+        }
+
+        .filter-form .filter-btn {
+            flex: 0 0 auto;
+            white-space: nowrap;
+        }
+
         .filter-select, .filter-btn {
             padding: 10px 16px;
             border: 1px solid #cbd5e0;
