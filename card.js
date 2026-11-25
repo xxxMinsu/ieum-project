@@ -17,7 +17,15 @@ function makeCard(s) {
   let color = "green";
   let dayText = "일정 확인";
 
-  if (s.deadline != null && s.deadline != "") {
+  // 접수시작일이 아직 오지 않았으면(접수 예정) 파란색으로 예정일 표시
+  let isUpcoming = s.startDate && getDday(s.startDate) > 0;
+
+  if (isUpcoming) {
+    color = "blue";
+    let sd = s.startDate.split("-");
+    dayText = Number(sd[1]) + "/" + Number(sd[2]) + " 예정";
+  } else if (s.deadline != null && s.deadline != "") {
+
     let d = getDday(s.deadline);
     dayText = "D-" + d;
 
