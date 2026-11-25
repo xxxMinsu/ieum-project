@@ -96,18 +96,27 @@ function getAmountValue(s) {
   return match[2] === "억" ? value * 10000 : value;
 }
 
-// 마감 예정 → 이미 마감 → 날짜 미확인 순서로 정렬
+// 마감일 있는 장학금 → 예정일 있는 장학금 → 일정 확인 순으로 정렬
 function compareDeadline(a, b) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
-  function getRank(s) {
-    if (!s.deadline) return { group: 2, date: Infinity };
+  function parseDate(value) {
+    if (!value) return null;
+    const date = new Date(value + "T00:00:00");
+    return Number.isNaN(date.getTime()) ? null : date;
+  }
 
-    const date = new Date(s.deadline + "T00:00:00");
-    if (Number.isNaN(date.getTime())) return { group: 2, date: Infinity };
-    if (date >= today) return { group: 0, date: date.getTime() };
-    return { group: 1, date: date.getTime() };
+  function getRank(s) {
+    const startDate = parseDate(s.startDate);
+    if (startDate && startDate > today) {
+      return { group: 1, date: startDate.getTime() };
+    }
+
+    const deadline = parseDate(s.deadline);
+    if (!deadline) return { group: 3, date: Infinity };
+    if (deadline >= today) return { group: 0, date: deadline.getTime() };
+    return { group: 2, date: deadline.getTime() };
   }
 
   const first = getRank(a);
