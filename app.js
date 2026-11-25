@@ -2,6 +2,7 @@
 function getCond() {
   let cond = {};
   cond.income = document.getElementById("income").value;
+  cond.scholarshipType = document.getElementById("scholarship-type").value;
   cond.major = document.getElementById("major").value;
   cond.region = document.getElementById("region").value;
   cond.children = document.getElementById("children").value;
@@ -17,6 +18,7 @@ function search() {
 // "초기화" 버튼
 function resetFilter() {
   document.getElementById("income").value = "";
+  document.getElementById("scholarship-type").value = "";
   document.getElementById("major").value = "";
   document.getElementById("region").value = "";
   document.getElementById("children").value = "";

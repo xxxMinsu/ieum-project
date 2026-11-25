@@ -17,6 +17,20 @@ function matchRegion(s, region) {
   return s.region == region;
 }
 
+// 공고 설명에서 저소득층 대상 여부를 확인
+function isLowIncomeScholarship(s) {
+  if (typeof s.lowIncome === "boolean") return s.lowIncome;
+  const text = String(s.name || "") + " " + String(s.condition || "");
+  return /저소득|기초\s*생활|차상위|교육급여|수급자/.test(text);
+}
+
+// 선택한 장학금 구분과 데이터의 구분이 같은지 확인
+function matchesScholarshipType(s, type) {
+  if (type == "") return true;
+  const actualType = s.scholarshipType || (s.source == "api" ? "national" : "private");
+  return actualType == type;
+}
+
 // 조건에 맞는 장학금만 골라서 새 배열로 돌려줌
 function filterScholarships(list, cond) {
   let result = [];
@@ -35,8 +49,16 @@ function filterScholarships(list, cond) {
       ok = false;
     }
 
-    // 소득분위: 내 구간의 큰 값이 신청 상한보다 크면 제외
-    if (cond.income != "" && Number(cond.income) > s.maxIncome) {
+    // 저소득층 여부
+    if (cond.income == "low-income" && isLowIncomeScholarship(s) == false) {
+      ok = false;
+    }
+    if (cond.income == "exclude-low-income" && isLowIncomeScholarship(s) == true) {
+      ok = false;
+    }
+
+    // 장학금 구분
+    if (matchesScholarshipType(s, cond.scholarshipType) == false) {
       ok = false;
     }
 

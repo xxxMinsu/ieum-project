@@ -53,6 +53,17 @@ def infer_income(text):
         found += [int(x) for x in re.findall(pat, text)]
     return min(max(found), 10) if found else 10
 
+def has_low_income(text):
+    return bool(re.search(r"저소득|기초\s*생활|차상위|교육급여|수급자", text))
+
+def infer_scholarship_type(value):
+    text = str(value or "").strip()
+    if "민간" in text or "재단" in text:
+        return "private"
+    if "국가" in text or "정부" in text or "공공" in text:
+        return "national"
+    return "other"
+
 def infer_gpa(text):
     m = re.search(r"(\d+(?:\.\d+)?)\s*/\s*4\.5\s*이상", text)
     return float(m.group(1)) if m else 0
@@ -163,6 +174,8 @@ def convert_rows(rows, sheet_name):
             "id": get(row, "ID"),
             "name": name,
             "org": get(row, "운영기관"),
+            "scholarshipType": infer_scholarship_type(get(row, "구분")),
+            "lowIncome": has_low_income(combined),
             "region": region or "전국",
             "sigungu": "",
             "major": infer_major(combined),
