@@ -1672,6 +1672,28 @@
     "verified": ""
   },
   {
+    "id": "K06",
+    "name": "큰솔 예술문화 특기생 장학금",
+    "org": "큰솔장학재단",
+    "scholarshipType": "private",
+    "lowIncome": false,
+    "region": "광주",
+    "sigungu": "",
+    "major": "예체능계열",
+    "minGpa": 0,
+    "maxIncome": 10,
+    "minChildren": 0,
+    "minGrade": 1,
+    "amount": null,
+    "amountText": "150만 원",
+    "deadline": "2026-12-16",
+    "condition": "예체능 전공 대학생 / 예체능 전공 대학생 / 지원내용: 학기당 150만원 + 활동비 50만원",
+    "link": "",
+    "applyText": "큰솔장학재단 홈페이지",
+    "sourceText": "",
+    "verified": ""
+  },
+  {
     "id": "S01",
     "name": "도담 성적우수 장학금",
     "org": "도담장학재단",
