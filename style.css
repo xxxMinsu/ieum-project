@@ -330,7 +330,7 @@ body {
   display: block;
   margin: 0 auto;
 }
-<<<<<<< Updated upstream
+
 /* 맨 위로 올라가기 버튼 (C. 테두리형 "TOP") */
 .scroll-top-btn {
   position: fixed;
@@ -376,7 +376,7 @@ body {
   outline: 3px solid #90cdf4;     /* 키보드로 선택했을 때 표시 */
   outline-offset: 2px;
 }
-=======
+
 /* 화면을 왼쪽 메뉴와 오른쪽 본문으로 나눔 */
 body {
   display: grid;
@@ -961,6 +961,7 @@ body:has(.sidebar.collapsed) {
     padding: 0 16px;
     font-size: 13px;
   }
+}
 #page-intro > h2 {
   margin-top: 80px;
 }
@@ -991,4 +992,3 @@ body:has(.sidebar.collapsed) {
     height: 260px;
   }
 }
->>>>>>> Stashed changes
