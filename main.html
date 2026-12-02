@@ -33,8 +33,8 @@
                         aria-label="메뉴 접기" aria-expanded="true" title="메뉴 접기">☰</button>
             </div>
             <nav class="nav-form" aria-label="주 메뉴">
-                <button type="button" class="nav-btn active" data-page="page-home">🏠 메인 홈</button>
-                <button type="button" class="nav-btn" data-page="page-intro">서비스 소개</button>
+                <button type="button" class="nav-btn active" data-page="page-intro">🏠 메인 홈</button>
+                <button type="button" class="nav-btn" data-page="page-home">장학금 찾기</button>
                 <button type="button" class="nav-btn" data-page="page-personal">나의 맞춤 장학금</button>
                 <button type="button" class="nav-btn" data-page="page-calendar">장학금 일정 확인</button>
                 <button type="button" class="nav-btn" data-page="page-mypage">마이페이지</button>
@@ -43,7 +43,7 @@
 
         <main class="main-content">
 
-            <section class="page-view" id="page-home">
+            <section class="page-view" id="page-home" hidden>
 
             <section class="filter-section">
                 <form class="filter-form">
@@ -112,7 +112,7 @@
 
             </section>
 
-            <section class="page-view info-page" id="page-intro" hidden>
+            <section class="page-view info-page" id="page-intro">
                 <h2>서비스 소개</h2>
                 <p>대학생 장학금 큐레이션 서비스는 여러 곳에 흩어진 장학금 공고를 한곳에 모아, 나에게 맞는 장학금을 쉽게 찾고 마감일을 놓치지 않도록 돕는 서비스입니다.</p>
 
@@ -128,14 +128,14 @@
 
                 <h3>이용 방법</h3>
                 <ol>
-                    <li>메인 홈에서 조건에 맞는 필터를 선택한 뒤 <strong>필터 적용</strong>을 누릅니다.</li>
+                    <li>장학금 찾기에서 조건에 맞는 필터를 선택한 뒤 <strong>필터 적용</strong>을 누릅니다.</li>
                     <li>마음에 드는 장학금은 찜해 두고, 카드의 <strong>공식 사이트</strong>에서 상세 공고를 확인합니다.</li>
                     <li>장학금 일정 확인과 마이페이지 달력으로 마감일에 맞추어 신청을 준비합니다.</li>
                 </ol>
 
                 <h3>찜하기 방법</h3>
                 <ol>
-                    <li>메인 홈의 장학금 카드 아래쪽에 있는 <strong>하트(♡) 버튼</strong>을 누릅니다.</li>
+                    <li>장학금 찾기의 장학금 카드 아래쪽에 있는 <strong>하트(♡) 버튼</strong>을 누릅니다.</li>
                     <li>하트가 분홍색으로 바뀌면 찜이 완료된 것입니다. 찜을 취소하려면 같은 하트를 한 번 더 누릅니다.</li>
                     <li>찜한 장학금은 <strong>마이페이지</strong>의 찜 목록에서 모아 볼 수 있으며, 마감일은 마이페이지 달력에 표시됩니다.</li>
                 </ol>
@@ -264,7 +264,11 @@
 
         </main>
     </div>
-
+    <script>
+        window.addEventListener("load", function () {
+            if (typeof showPage === "function") { showPage("page-intro"); }
+        });
+    </script>
     <script src="data.js"></script>
     <script src="filter.js"></script>
     <script src="card.js"></script>
