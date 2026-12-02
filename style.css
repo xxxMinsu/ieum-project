@@ -330,3 +330,48 @@ body {
   display: block;
   margin: 0 auto;
 }
+/* 맨 위로 올라가기 버튼 (C. 테두리형 "TOP") */
+.scroll-top-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid #3182ce;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #2b6cb0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  z-index: 100;                   /* 다른 요소 위에 보이게 */
+
+  /* 처음에는 숨김 (스크롤을 내리면 .show가 붙어서 나타남) */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.25s, transform 0.25s, visibility 0.25s,
+              background-color 0.2s, color 0.2s;
+}
+
+.scroll-top-btn.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* 마우스를 올리면 파란색으로 채워져요 */
+.scroll-top-btn:hover {
+  background-color: #3182ce;
+  color: #ffffff;
+}
+
+.scroll-top-btn:focus-visible {
+  outline: 3px solid #90cdf4;     /* 키보드로 선택했을 때 표시 */
+  outline-offset: 2px;
+}
