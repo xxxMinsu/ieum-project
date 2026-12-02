@@ -19,12 +19,17 @@
     <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="맨 위로 올라가기" title="맨 위로">TOP</button>
 
 	<header class="service-header">
-        <h1 class="logo-link" onclick="location.reload()"><img src="로고 디자인.png" alt="대학생 장학금 큐레이션 서비스" class="logo-img"></h1>
-        <div class="top-auth">
-            <button type="button" class="top-btn" id="login-menu" onclick="showPage('page-login')">로그인</button>
-            <button type="button" class="top-btn top-btn-fill" id="signup-menu" onclick="showPage('page-signup')">회원가입</button>
-        </div>
-    </header>
+    <h1 class="logo-link" onclick="showPage('page-intro')">
+        <img src="로고 디자인.png" alt="이음" class="logo-img">
+    </h1>
+
+    <div class="top-auth">
+        <button type="button" class="top-btn" id="login-menu"
+                onclick="showPage('page-login')">로그인</button>
+        <button type="button" class="top-btn top-btn-fill" id="signup-menu"
+                onclick="showPage('page-signup')">회원가입</button>
+    </div>
+</header>
 
     <div class="container">
         <aside class="sidebar">
@@ -113,8 +118,83 @@
 
             </section>
 
-            <section class="page-view info-page" id="page-intro">
-                <h2>서비스 소개</h2>
+            <section class="page-view info-page landing-page" id="page-intro">
+                <div class="intro-hero">
+    <div class="intro-copy">
+        <p class="intro-eyebrow">대학생 장학금 큐레이션</p>
+
+        <h2>
+            흩어진 장학금 정보를<br>
+            <strong>나에게 맞는 기회로</strong>
+        </h2>
+
+        <p class="intro-lead">
+            여러 사이트를 돌아다니지 않아도 괜찮아요.<br>
+            내 조건에 맞는 장학금을 한곳에서 찾아보세요.
+        </p>
+
+        <div class="intro-actions">
+            <button type="button" class="intro-primary"
+                    onclick="showPage('page-home')">
+                내 조건으로 장학금 찾기 <span>→</span>
+            </button>
+
+            <button type="button" class="intro-secondary"
+                    onclick="showPage('page-personal')">
+                맞춤 장학금 알아보기
+            </button>
+        </div>
+
+        <p class="intro-note">
+            로그인 없이 장학금 정보를 먼저 둘러볼 수 있어요.
+        </p>
+    </div>
+
+    <div class="intro-art">
+        <div class="intro-circle"></div>
+
+        <div class="intro-card intro-card-back">
+            <span>지역 인재</span>
+            <b>D-12</b>
+            <strong>이번 학기 장학 공고</strong>
+            <small>접수 마감일을 한눈에 확인</small>
+        </div>
+
+        <div class="intro-card intro-card-front">
+            <span>민간재단</span>
+            <i>✓</i>
+            <strong>내 조건에 맞는 공고</strong>
+            <small>지역 · 소득 조건을 확인했어요</small>
+        </div>
+    </div>
+</div>
+
+<div class="intro-benefits">
+    <article>
+        <span class="benefit-icon">⌕</span>
+        <div>
+            <h3>조건별로 빠르게</h3>
+            <p>지역 · 전공 · 소득 조건 선택</p>
+        </div>
+    </article>
+
+    <article>
+        <span class="benefit-icon">▤</span>
+        <div>
+            <h3>한눈에 비교하고</h3>
+            <p>지원 금액과 마감 일정 확인</p>
+        </div>
+    </article>
+
+    <article>
+        <span class="benefit-icon">↗</span>
+        <div>
+            <h3>공식 공고까지 바로</h3>
+            <p>장학금 상세 페이지로 이동</p>
+        </div>
+    </article>
+</div>
+                <h2 style="margin-top: 80px;">서비스 소개</h2>
                 <p>대학생 장학금 큐레이션 서비스는 여러 곳에 흩어진 장학금 공고를 한곳에 모아, 나에게 맞는 장학금을 쉽게 찾고 마감일을 놓치지 않도록 돕는 서비스입니다.</p>
 
                 <h3>서비스 특징</h3>
