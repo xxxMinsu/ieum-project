@@ -251,3 +251,48 @@ function openMypage() {
   document.getElementById("mypage-title").textContent = getLoginUser() + "님의 마이페이지";
   goMyToday();
 }
+
+// 소득분위 (로그인 사용자 기준 저장)
+function showIncomeEdit() {
+  document.getElementById("income-edit").hidden = false;
+  document.getElementById("income-view").hidden = true;
+  document.getElementById("income-msg").hidden = true;
+}
+
+function showIncomeView(value) {
+  const noSuffix = value === "기초·차상위";
+  document.getElementById("income-result").textContent = noSuffix ? value : value + " 구간";
+  document.getElementById("income-edit").hidden = true;
+  document.getElementById("income-view").hidden = false;
+}
+
+function confirmIncome() {
+  const value = document.getElementById("income-select").value;
+  const msg = document.getElementById("income-msg");
+  if (!value) {
+    msg.textContent = "구간을 선택해주세요.";
+    msg.hidden = false;
+    return;
+  }
+  localStorage.setItem("income_" + getLoginUser(), value);
+  showIncomeView(value);
+}
+
+function editIncome() {
+  document.getElementById("income-select").value =
+    localStorage.getItem("income_" + getLoginUser()) || "";
+  showIncomeEdit();
+}
+
+function loadIncome() {
+  const saved = localStorage.getItem("income_" + getLoginUser());
+  document.getElementById("income-select").value = saved || "";
+  if (saved) showIncomeView(saved);
+  else showIncomeEdit();
+}
+
+function openMypage() {
+  document.getElementById("mypage-title").textContent = getLoginUser() + "님의 마이페이지";
+  loadIncome();
+  goMyToday();
+}
