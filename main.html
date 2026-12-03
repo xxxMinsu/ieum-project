@@ -284,6 +284,34 @@
             <section class="page-view" id="page-mypage" hidden>
                 <h2 id="mypage-title">마이페이지</h2>
                 <p class="mypage-description">찜한 장학금의 마감일과 저장한 장학금 목록을 확인해 보세요.</p>
+				
+                <div class="income-box">
+                    <span class="income-label">소득분위</span>
+
+                    <div class="income-body">
+                        <div id="income-edit" class="income-row">
+                            <select id="income-select" class="filter-select income-select">
+                                <option value="">구간을 선택하세요</option>
+                                <option value="기초·차상위">기초·차상위</option>
+                                <option value="가">가 구간</option>
+                                <option value="나">나 구간</option>
+                                <option value="다">다 구간</option>
+                                <option value="라">라 구간</option>
+                                <option value="마">마 구간</option>
+                            </select>
+                            <button type="button" class="filter-btn" onclick="confirmIncome()">확인</button>
+                            <p id="income-msg" class="income-msg" role="alert" hidden></p>
+                        </div>
+
+                        <div id="income-view" class="income-row" hidden>
+                            <strong id="income-result" class="income-result"></strong>
+                            <button type="button" class="income-change-btn" onclick="editIncome()">소득분위 변경</button>
+                        </div>
+
+                        <a class="income-link" href="https://www.kosaf.go.kr/ko/tuition.do?pg=tuition04_09_07&amp;naviParam=JH,01,10,00" target="_blank" rel="noopener noreferrer">소득분위 알아보기</a>
+                    </div>
+                </div>
+
                 <div class="calendar-box my-calendar-box">
                     <div class="cal-top">
                         <button type="button" class="cal-move" onclick="moveMyMonth(-1)">◀</button>
