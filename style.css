@@ -1073,3 +1073,128 @@ body:has(.sidebar.collapsed) {
 .income-change-btn:hover {
   border-color: #a0aec0;
 }
+.service-intro {
+  max-width: 1280px;
+  margin: 72px auto 0;
+  color: #17324d;
+}
+
+.service-intro-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.service-intro-heading h2 {
+  margin: 0;
+  color: #153653;
+  font-size: 27px;
+}
+
+.service-intro-heading p {
+  margin: 0;
+  color: #66819b;
+  font-size: 14px;
+}
+
+.service-intro-subheading {
+  margin-top: 56px;
+}
+
+.service-intro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.service-intro-card {
+  padding: 24px;
+  background: #f7fbfe;
+  border: 1px solid #dce8f2;
+  border-radius: 18px;
+}
+
+.service-intro-card h3,
+.service-intro-favorite h3 {
+  margin: 0 0 9px;
+  color: #153653;
+  font-size: 17px;
+}
+
+.service-intro-card p,
+.service-intro-favorite p {
+  margin: 0;
+  color: #66819b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.service-intro-number {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 16px;
+  border-radius: 11px;
+  background: #e7f3fb;
+  color: #2377bd;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.service-intro-favorite {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: 30px;
+  margin-top: 56px;
+  padding: 28px;
+  background: #f5f9fc;
+  border: 1px solid #dce8f2;
+  border-radius: 20px;
+}
+
+.service-intro-favorite h3 {
+  font-size: 21px;
+}
+
+.service-intro-favorite img {
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.service-intro-notice {
+  margin: 20px 0 0;
+  padding: 15px 18px;
+  border-radius: 12px;
+  background: #eef6fb;
+  color: #607c95;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .service-intro {
+    margin-top: 48px;
+  }
+
+  .service-intro-heading {
+    display: block;
+  }
+
+  .service-intro-heading p {
+    margin-top: 8px;
+  }
+
+  .service-intro-grid,
+  .service-intro-favorite {
+    grid-template-columns: 1fr;
+  }
+}
