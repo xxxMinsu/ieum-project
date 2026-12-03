@@ -1198,3 +1198,11 @@ body:has(.sidebar.collapsed) {
     grid-template-columns: 1fr;
   }
 }
+body {
+  background-color: #fcfdfe;
+}
+.service-intro-card,
+.service-intro-favorite,
+.service-intro-notice {
+  background-color: #fff;
+}
